@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison ÉLORA – Coffeeshop &amp; More</title>
+  <meta name="description" content="Maison ÉLORA – Coffeeshop &amp; More. L’élégance à chaque instant. Cafés d’exception, boissons, pâtisseries et desserts.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="header">
+    <nav class="nav container">
+      <a href="#accueil" class="brand" aria-label="Maison ÉLORA – Accueil">
+        <img src="images/logo.png" alt="Maison ÉLORA" class="brand-logo" id="navLogo">
+        <span class="brand-text" id="navLogoText" hidden>Maison <b>ÉLORA</b></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservation">Réservation</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn account-btn" id="openAccount" aria-label="Espace client">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span class="account-dot" id="accountDot" hidden></span>
+        </button>
+        <button class="cart-btn" id="openCart" aria-label="Ouvrir le panier">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="accueil">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="script hero-script">Bienvenue chez</p>
+        <h1 class="hero-title">Maison <span>ÉLORA</span></h1>
+        <p class="hero-sub">COFFEESHOP &amp; MORE</p>
+        <div class="ornament"><i></i><em>✦</em><i></i></div>
+        <p class="hero-slogan">“L’élégance à chaque instant.”</p>
+        <p class="hero-desc">Une expérience gourmande signée Maison ÉLORA.</p>
+        <a href="#menu" class="btn btn-gold">Découvrir notre menu</a>
+      </div>
+      <a href="#produits" class="scroll-hint" aria-label="Défiler"><span></span></a>
+    </section>
+
+    <!-- ============ FEATURED ============ -->
+    <section class="section featured" id="produits">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="script">Nos incontournables</p>
+          <h2>Sélection de la Maison</h2>
+          <div class="ornament dark"><i></i><em>✦</em><i></i></div>
+        </div>
+        <div class="grid grid-4" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section-head light reveal">
+          <p class="script">La carte</p>
+          <h2>Notre Menu</h2>
+          <div class="ornament"><i></i><em>✦</em><i></i></div>
+        </div>
+        <div class="filters reveal" id="filters">
+          <button class="chip active" data-filter="all">Tout</button>
+          <button class="chip" data-filter="cafe">Cafés</button>
+          <button class="chip" data-filter="boisson">Boissons</button>
+          <button class="chip" data-filter="douceur">Douceurs</button>
+        </div>
+        <div class="grid grid-4" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ RÉSERVATION ============ -->
+    <section class="section reservation" id="reservation">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="script">Une table pour vous</p>
+          <h2>Réserver une table</h2>
+          <div class="ornament dark"><i></i><em>✦</em><i></i></div>
+        </div>
+
+        <div class="resa-card reveal">
+          <p class="form-note error" id="resaOffline" hidden></p>
+
+          <div class="resa-step">
+            <h4><b>1</b> Nombre de personnes</h4>
+            <div class="guests" id="guestsPick"></div>
+          </div>
+
+          <div class="resa-step">
+            <h4><b>2</b> Date <small>(les dates complètes sont grisées)</small></h4>
+            <div class="date-strip" id="dateStrip"></div>
+          </div>
+
+          <div class="resa-step">
+            <h4><b>3</b> Horaire</h4>
+            <div class="slots" id="slotsGrid"><p class="resa-hint">Choisissez d’abord une date.</p></div>
+          </div>
+
+          <div class="resa-step">
+            <div class="field light"><input type="text" id="resaNote" placeholder=" " maxlength="200"><label for="resaNote">Remarque (anniversaire, chaise bébé… facultatif)</label></div>
+          </div>
+
+          <p class="resa-recap" id="resaRecap"></p>
+          <p class="form-note" id="resaMsg" role="status"></p>
+          <button class="btn btn-gold" id="resaBtn" type="button">Réserver ma table</button>
+          <p class="resa-hint">La réservation est liée à votre espace client : vous la retrouvez (et pouvez l’annuler) dans « Mon espace ».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="apropos">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="frame">
+            <div class="about-badge">
+              <span class="script">depuis</span>
+              <strong>2024</strong>
+            </div>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <p class="script">Notre histoire</p>
+          <h2>L’art du café, <br>sublimé.</h2>
+          <div class="ornament dark left"><i></i><em>✦</em><i></i></div>
+          <p>Maison ÉLORA est un coffee shop moderne et raffiné, pensé comme une parenthèse d’élégance au cœur du quotidien. Nous sélectionnons des grains premium, torréfiés avec soin, pour composer des cafés d’exception.</p>
+          <p>À la carte : boissons gourmandes, matcha onctueux, viennoiseries dorées et desserts faits maison, préparés chaque jour avec des ingrédients de qualité.</p>
+          <ul class="values">
+            <li><b>Premium</b><span>Grains sélectionnés</span></li>
+            <li><b>Artisanal</b><span>Fait maison</span></li>
+            <li><b>Raffiné</b><span>Ambiance signature</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head light reveal">
+          <p class="script">Restons en contact</p>
+          <h2>Contact</h2>
+          <div class="ornament"><i></i><em>✦</em><i></i></div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="info-item">
+              <span class="ico">📍</span>
+              <div><h4>Adresse</h4><p>12 Avenue Mohammed V<br>Tanger, Maroc</p></div>
+            </div>
+            <div class="info-item">
+              <span class="ico">📞</span>
+              <div><h4>Téléphone</h4><p><a href="tel:+212600000000">+212 6 00 00 00 00</a></p></div>
+            </div>
+            <div class="info-item">
+              <span class="ico">✉️</span>
+              <div><h4>Email</h4><p><a href="mailto:contact@maison-elora.ma">contact@maison-elora.ma</a></p></div>
+            </div>
+            <div class="info-item">
+              <span class="ico">🕘</span>
+              <div><h4>Horaires</h4><p>Tous les jours : 08h00 – 23h00</p></div>
+            </div>
+            <div class="socials">
+              <a href="#" aria-label="Instagram">Instagram</a>
+              <a href="#" aria-label="Facebook">Facebook</a>
+              <a href="#" aria-label="TikTok">TikTok</a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="field"><input type="text" id="cName" placeholder=" " required><label for="cName">Votre nom</label></div>
+            <div class="field"><input type="email" id="cEmail" placeholder=" " required><label for="cEmail">Votre email</label></div>
+            <div class="field"><textarea id="cMsg" rows="5" placeholder=" " required></textarea><label for="cMsg">Votre message</label></div>
+            <button type="submit" class="btn btn-gold">Envoyer le message</button>
+            <p class="form-note" id="contactNote" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img src="images/logo.png" alt="Maison ÉLORA" class="footer-logo">
+      <p class="footer-sub">COFFEESHOP &amp; MORE</p>
+      <p class="copy">© <span id="year"></span> Maison ÉLORA. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Panier">
+    <div class="cart-head">
+      <h3>Votre panier</h3>
+      <button class="icon-btn" id="closeCart" aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartItems"></div>
+
+    <div class="cart-foot" id="cartFoot">
+      <div class="mode">
+        <label class="mode-opt"><input type="radio" name="mode" value="takeaway" checked><span>🛍️ À emporter</span></label>
+        <label class="mode-opt"><input type="radio" name="mode" value="delivery"><span>🛵 Livraison</span></label>
+      </div>
+      <div class="totals">
+        <div><span>Sous-total</span><span id="subTotal">0 MAD</span></div>
+        <div><span>Livraison</span><span id="deliveryFee">0 MAD</span></div>
+        <div class="grand"><span>Total</span><span id="grandTotal">0 MAD</span></div>
+      </div>
+      <button class="btn btn-gold block" id="checkoutBtn">Passer la commande</button>
+      <button class="link-btn" id="clearCart">Vider le panier</button>
+    </div>
+  </aside>
+
+  <!-- ============ CHECKOUT MODAL ============ -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="closeCheckout" aria-label="Fermer">✕</button>
+
+      <div id="checkoutStep">
+        <p class="script">Dernière étape</p>
+        <h3>Finaliser la commande</h3>
+        <div class="summary" id="checkoutSummary"></div>
+
+        <form id="checkoutForm" novalidate>
+          <div class="row">
+            <div class="field"><input type="text" id="kName" placeholder=" " required><label for="kName">Nom complet</label></div>
+            <div class="field"><input type="tel" id="kPhone" placeholder=" " required><label for="kPhone">Téléphone</label></div>
+          </div>
+          <div class="field" id="addressField"><input type="text" id="kAddress" placeholder=" "><label for="kAddress">Adresse de livraison</label></div>
+          <div class="field"><textarea id="kNote" rows="2" placeholder=" "></textarea><label for="kNote">Remarque (facultatif)</label></div>
+
+          <p class="pay-title">Paiement</p>
+          <div class="mode small">
+            <label class="mode-opt"><input type="radio" name="pay" value="cash" checked><span>💵 Espèces</span></label>
+            <label class="mode-opt"><input type="radio" name="pay" value="card"><span>💳 Carte sur place</span></label>
+          </div>
+
+          <p class="form-note error" id="checkoutError" role="alert"></p>
+          <button type="submit" class="btn btn-gold block">Confirmer la commande</button>
+        </form>
+      </div>
+
+      <div id="successStep" hidden>
+        <div class="success-mark">✓</div>
+        <p class="script">Merci</p>
+        <h3>Commande confirmée</h3>
+        <p class="success-text" id="successText"></p>
+        <button class="btn btn-gold" id="successClose">Retour au site</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ESPACE CLIENT ============ -->
+  <div class="modal" id="accountModal" aria-hidden="true">
+    <div class="modal-card account-card">
+      <button class="icon-btn modal-close" id="closeAccount" aria-label="Fermer">✕</button>
+
+      <!-- Connexion / Inscription -->
+      <div id="authView">
+        <p class="script">Client fidèle</p>
+        <h3>Espace client</h3>
+        <div class="mode small tabs" id="authTabs">
+          <label class="mode-opt"><input type="radio" name="authTab" value="login" checked><span>Connexion</span></label>
+          <label class="mode-opt"><input type="radio" name="authTab" value="register"><span>Inscription</span></label>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field" data-only="register"><input type="text" id="aName" placeholder=" " autocomplete="name"><label for="aName">Nom complet</label></div>
+          <div class="field" data-only="register"><input type="tel" id="aPhone" placeholder=" " autocomplete="tel"><label for="aPhone">Téléphone</label></div>
+          <div class="field"><input type="email" id="aEmail" placeholder=" " autocomplete="email"><label for="aEmail">Email</label></div>
+          <div class="field"><input type="password" id="aPass" placeholder=" " autocomplete="current-password"><label for="aPass">Mot de passe</label></div>
+          <p class="form-note error" id="authError" role="alert"></p>
+          <button type="submit" class="btn btn-gold block" id="authSubmit">Se connecter</button>
+        </form>
+      </div>
+
+      <!-- Mon espace -->
+      <div id="spaceView" hidden>
+        <p class="script">Bienvenue</p>
+        <h3 id="spaceName"></h3>
+        <div class="summary" id="spaceInfo"></div>
+
+        <details class="edit-profile">
+          <summary>Modifier mes informations</summary>
+          <form id="profileForm" novalidate>
+            <div class="row">
+              <div class="field"><input type="text" id="pName" placeholder=" "><label for="pName">Nom complet</label></div>
+              <div class="field"><input type="tel" id="pPhone" placeholder=" "><label for="pPhone">Téléphone</label></div>
+            </div>
+            <button type="submit" class="btn btn-gold block">Enregistrer</button>
+          </form>
+        </details>
+
+        <h4 class="space-title">Mes réservations</h4>
+        <div class="table-wrap">
+          <table class="resa-table" id="resaTable">
+            <thead><tr><th>Réf.</th><th>Date</th><th>Heure</th><th>Table</th><th>Pers.</th><th>Statut</th><th></th></tr></thead>
+            <tbody id="resaRows"></tbody>
+          </table>
+        </div>
+        <p class="resa-hint" id="resaEmpty" hidden>Aucune réservation pour le moment.</p>
+
+        <div class="space-actions">
+          <a href="#reservation" class="btn btn-gold" id="goReserve">Nouvelle réservation</a>
+          <button class="link-btn" id="logoutBtn" type="button">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+  <script src="reservation.js"></script>
+</body>
+</html>
